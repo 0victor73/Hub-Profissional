@@ -27,6 +27,8 @@
   max-width: 72ch;
   font-size: var(--text-md);
   color: var(--color-text-muted);
+  /* Links e palavras longas quebram linha em vez de estourar a tela no celular */
+  overflow-wrap: anywhere;
 }
 
 .info {

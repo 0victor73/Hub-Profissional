@@ -50,7 +50,7 @@ export function Projects() {
 
   const resultLabel =
     results.length === allProjects.length && !hasFilters
-      ? `${results.length} ${results.length === 1 ? 'projeto cadastrado' : 'projetos cadastrados'}`
+      ? `${results.length} ${results.length === 1 ? 'projeto' : 'projetos'}`
       : `${results.length} ${results.length === 1 ? 'projeto encontrado' : 'projetos encontrados'}`;
 
   return (

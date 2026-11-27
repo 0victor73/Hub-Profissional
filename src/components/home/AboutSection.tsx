@@ -48,7 +48,7 @@ export function AboutSection() {
         <SectionTitle
           id="sobre-titulo"
           eyebrow="Sobre mim"
-          title="Tecnologia, desenvolvimento e soluções digitais"
+          title="Código, design e audiovisual"
           description="Um pouco sobre quem está por trás dos projetos."
         />
 
@@ -67,7 +67,7 @@ export function AboutSection() {
           </Tile>
 
           <Tile className={styles.interests} delay={0.08}>
-            <CardHeading icon={Lightbulb} title="Áreas de interesse" provisional={profile.interests.provisional} />
+            <CardHeading icon={Lightbulb} title="Áreas de atuação" provisional={profile.interests.provisional} />
             <ul className={styles.interestList}>
               {profile.interests.items.map((interest) => (
                 <li key={interest} className={styles.interest}>

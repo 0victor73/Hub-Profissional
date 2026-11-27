@@ -41,10 +41,12 @@ export function ProjectCard({ project, headingLevel: Heading = 'h3' }: ProjectCa
       </div>
 
       <div className={styles.body}>
-        <div className={styles.meta}>
-          <ProjectStatusBadge status={project.status} size="sm" />
-          <span className={styles.year}>{project.year}</span>
-        </div>
+        {(project.status || project.year) && (
+          <div className={styles.meta}>
+            {project.status && <ProjectStatusBadge status={project.status} size="sm" />}
+            {project.year && <span className={styles.year}>{project.year}</span>}
+          </div>
+        )}
 
         <Heading id={titleId} className={styles.title}>
           {/* O link cobre o card inteiro: um único alvo de clique, sem botões extras */}

@@ -42,8 +42,16 @@
   border-radius: var(--radius-lg);
 }
 
+/* Prints de tela aparecem inteiros, sem cortes, sobre o fundo do cartão */
 .thumbImage {
+  object-fit: contain;
+  background: rgba(20, 15, 37, 0.6);
   transition: transform var(--duration-slow) var(--ease-out);
+}
+
+/* Fotos e mockups (fit: 'cover') preenchem o quadro inteiro */
+.thumbImage.fill {
+  object-fit: cover;
 }
 
 .thumb:hover .thumbImage {

@@ -34,10 +34,12 @@ export function ProjectHero({ project }: ProjectHeroProps) {
             <Badge tone="outline" icon={CategoryIcon}>
               {category.label}
             </Badge>
-            <ProjectStatusBadge status={project.status} />
-            <Badge tone="neutral" icon={CalendarDays}>
-              {project.year}
-            </Badge>
+            {project.status && <ProjectStatusBadge status={project.status} />}
+            {project.year && (
+              <Badge tone="neutral" icon={CalendarDays}>
+                {project.year}
+              </Badge>
+            )}
             {project.placeholder && <PlaceholderBadge />}
           </div>
         </div>

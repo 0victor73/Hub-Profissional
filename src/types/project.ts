@@ -15,6 +15,14 @@ export interface ProjectImage {
   src: string;
   alt: string;
   caption?: string;
+  /**
+   * Como a miniatura preenche o quadro da galeria.
+   * - 'contain' (padrão): mostra a imagem inteira — ideal para prints de tela.
+   * - 'cover': corta as bordas para preencher — ideal para fotos e mockups.
+   */
+  fit?: 'contain' | 'cover';
+  /** Com `fit: 'cover'`, qual parte da imagem fica visível (CSS object-position), ex.: 'center 85%'. */
+  position?: string;
 }
 
 /** Tecnologias agrupadas. Todos os grupos são opcionais. */
@@ -36,8 +44,10 @@ export interface Project<TCategory extends string = string> {
   /** Texto completo. Separe parágrafos com uma linha em branco (\n\n). */
   description: string;
   category: TCategory;
-  status: ProjectStatus;
-  year: number;
+  /** Situação atual. Se ausente, o selo de status não é exibido. */
+  status?: ProjectStatus;
+  /** Ano do projeto. Se ausente, não é exibido. */
+  year?: number;
   /** Exibe o projeto na seção "Projetos em destaque" da Home. */
   featured: boolean;
 

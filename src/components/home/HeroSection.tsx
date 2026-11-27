@@ -49,7 +49,8 @@ export function HeroSection() {
             {profile.intro.text}
           </motion.p>
 
-          {hasProvisional && (
+          {/* Lembrete só para o modo de desenvolvimento; não aparece no site publicado */}
+          {import.meta.env.DEV && hasProvisional && (
             <motion.div variants={item}>
               <ProvisionalTag label="Textos provisórios — edite em src/data/profile.ts" />
             </motion.div>

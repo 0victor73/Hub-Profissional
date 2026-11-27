@@ -69,7 +69,12 @@ export function ProjectGallery({ images, projectName }: ProjectGalleryProps) {
                 onClick={() => open(index)}
                 aria-label={`Ampliar imagem: ${image.alt}`}
               >
-                <ProjectImage src={image.src} alt="" className={styles.thumbImage} />
+                <ProjectImage
+                  src={image.src}
+                  alt=""
+                  className={image.fit === 'cover' ? `${styles.thumbImage} ${styles.fill}` : styles.thumbImage}
+                  objectPosition={image.fit === 'cover' ? image.position : undefined}
+                />
                 <span className={styles.zoom} aria-hidden="true">
                   <ZoomIn size={18} />
                 </span>

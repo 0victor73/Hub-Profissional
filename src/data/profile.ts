@@ -18,53 +18,48 @@ export const profile: Profile = {
   },
 
   role: {
-    text: 'Desenvolvimento de software e soluções digitais',
-    provisional: true,
+    text: 'Web, mobile, design, vídeo, imagem e automação',
   },
 
   headline: {
-    text: 'Transformo ideias em aplicações digitais claras, úteis e bem construídas.',
+    text: 'Crio soluções digitais do código ao visual: aplicativos, sites, design, vídeos e automações.',
     provisional: true,
   },
 
   intro: {
-    text: 'Este é o meu hub de projetos: um lugar para reunir os aplicativos que desenvolvo, os problemas que eles resolvem e as tecnologias que uso para construí-los.',
-    provisional: true,
+    text: 'Desenvolvedor de soluções em Business Intelligence, software, automações e sites para aumentar o alcance da sua empresa.',
   },
 
   about: [
     {
-      text: 'Tenho interesse em tecnologia, desenvolvimento de software e na criação de soluções digitais que facilitem o dia a dia das pessoas.',
-      provisional: true,
+      text: 'Trabalho com programação web e mobile, design, edição de vídeo, edição de imagem e automação.',
     },
     {
-      text: 'Escreva aqui uma apresentação mais completa: sua trajetória, como você trabalha e o que procura nos próximos projetos.',
-      provisional: true,
+      text: 'Formado em Gestão da Tecnologia da Informação (GTI) pelo Uniaene. Tenho experiência consolidada na criação de relatórios institucionais, automação de fluxos de trabalho e desenvolvimento de sites e sistemas. Minha atuação une análise de dados, programação e conhecimento em infraestrutura de transmissões ao vivo.',
     },
   ],
 
+  /** Áreas de atuação (seção "Sobre mim"). */
   interests: {
-    provisional: true,
-    items: ['Desenvolvimento web', 'Aplicativos', 'Interfaces e experiência do usuário', 'Automação de processos'],
+    items: ['Programação web', 'Programação mobile', 'Design', 'Edição de vídeo', 'Edição de imagem', 'Automação'],
   },
 
   stack: {
-    provisional: true,
     groups: [
-      { title: 'Linguagens', items: ['TypeScript', 'JavaScript', 'HTML', 'CSS'] },
-      { title: 'Frameworks e bibliotecas', items: ['React', 'Vite', 'React Router', 'Motion'] },
-      { title: 'Ferramentas', items: ['Git', 'GitHub', 'GitHub Actions', 'VS Code'] },
+      { title: 'Desenvolvimento', items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Tailwind CSS', 'Python'] },
+      { title: 'Dados e BI', items: ['Power BI', 'DAX', 'Power Query', 'SQL'] },
+      { title: 'Automação e transmissão', items: ['n8n', 'OBS Studio'] },
     ],
   },
 
   skills: {
-    provisional: true,
-    items: ['Componentização de interfaces', 'Design responsivo', 'Acessibilidade', 'Organização de código'],
+    items: ['Business Intelligence', 'Automação com n8n', 'Desenvolvimento web', 'Produção de transmissões ao vivo'],
   },
 
   links: {
-    github: '',
-    linkedin: '',
-    email: '',
+    github: 'https://github.com/0victor73',
+    linkedin: 'https://www.linkedin.com/in/victor-gabriel-2404b4287/',
+    instagram: 'https://www.instagram.com/https.victor073/',
+    email: 'victorgabrielferreirapinto@gmail.com',
   },
 };

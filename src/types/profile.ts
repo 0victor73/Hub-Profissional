@@ -26,6 +26,8 @@ export interface Profile {
   links: {
     github: string;
     linkedin: string;
+    /** Endereço completo do perfil (https://www.instagram.com/usuario/). */
+    instagram: string;
     email: string;
   };
 }

@@ -11,13 +11,15 @@ interface ProjectImageProps {
   /** Carregamento imediato (use para a imagem principal visível no topo). */
   priority?: boolean;
   sizes?: string;
+  /** Parte da imagem que fica visível quando ela é cortada (CSS object-position). */
+  objectPosition?: string;
 }
 
 /**
  * Imagem de projeto com lazy loading e um fallback visual quando o arquivo
  * não existe ou não foi cadastrado.
  */
-export function ProjectImage({ src, alt, className, priority = false }: ProjectImageProps) {
+export function ProjectImage({ src, alt, className, priority = false, objectPosition }: ProjectImageProps) {
   const [failed, setFailed] = useState(false);
   const resolved = resolveAsset(src);
 
@@ -34,6 +36,7 @@ export function ProjectImage({ src, alt, className, priority = false }: ProjectI
       src={resolved}
       alt={alt}
       className={cx(styles.image, className)}
+      style={objectPosition ? { objectPosition } : undefined}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"
       fetchPriority={priority ? 'high' : 'auto'}

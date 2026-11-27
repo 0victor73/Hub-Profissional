@@ -28,8 +28,8 @@ export function FeaturedProjects() {
         ) : (
           <EmptyState
             icon={FolderOpen}
-            title="Nenhum projeto em destaque ainda"
-            description="Marque projetos com featured: true em src/data/projects.ts para exibi-los aqui."
+            title="Projetos a caminho"
+            description="Novos projetos chegam em breve."
             headingLevel="h3"
           />
         )}

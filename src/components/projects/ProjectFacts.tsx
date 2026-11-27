@@ -12,12 +12,13 @@ interface ProjectFactsProps {
 export function ProjectFacts({ project }: ProjectFactsProps) {
   const technologyCount = flattenTechnologies(project.technologies).length;
 
+  // Só entram na ficha os dados cadastrados.
   const facts = [
     { label: 'Categoria', value: categories[project.category].label },
     { label: 'Status', value: getStatusLabel(project) },
-    { label: 'Ano', value: String(project.year) },
-    technologyCount > 0 ? { label: 'Tecnologias', value: String(technologyCount) } : null,
-  ].filter((fact): fact is { label: string; value: string } => fact !== null);
+    { label: 'Ano', value: project.year ? String(project.year) : undefined },
+    { label: 'Tecnologias', value: technologyCount > 0 ? String(technologyCount) : undefined },
+  ].filter((fact): fact is { label: string; value: string } => Boolean(fact.value));
 
   return (
     <GlassCard as="aside" variant="glass" padding="md" className={styles.facts} aria-labelledby="ficha-titulo">

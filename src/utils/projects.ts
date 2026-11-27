@@ -52,8 +52,8 @@ export function getCategory(id: CategoryId) {
   return categories[id];
 }
 
-export function getStatusLabel(project: HubProject): string {
-  return projectStatuses[project.status];
+export function getStatusLabel(project: HubProject): string | undefined {
+  return project.status ? projectStatuses[project.status] : undefined;
 }
 
 /** Categorias que possuem pelo menos um projeto, na ordem do cadastro de categorias. */
@@ -113,8 +113,8 @@ export function filterProjects(query: string, category: CategoryId | null): HubP
         project.shortDescription,
         project.description,
         categories[project.category].label,
-        projectStatuses[project.status],
-        String(project.year),
+        getStatusLabel(project) ?? '',
+        project.year ? String(project.year) : '',
         ...flattenTechnologies(project.technologies),
       ].join(' '),
     );
