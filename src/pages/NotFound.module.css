@@ -1,0 +1,47 @@
+.page {
+  padding-block: clamp(var(--space-12), 2rem + 6vw, var(--space-24));
+}
+
+.stage {
+  position: relative;
+}
+
+.card {
+  position: relative;
+  z-index: var(--z-content);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  text-align: center;
+  border-radius: var(--radius-2xl);
+}
+
+.code {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 3rem + 10vw, 9rem);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 18px 30px rgba(8, 3, 24, 0.6));
+}
+
+.title {
+  font-size: var(--text-2xl);
+}
+
+.description {
+  max-width: 460px;
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}

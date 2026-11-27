@@ -1,0 +1,158 @@
+.section {
+  position: relative;
+  padding-top: var(--space-section);
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(var(--space-4), 0.75rem + 1vw, var(--space-6));
+}
+
+.intro {
+  grid-column: span 7;
+}
+
+.interests {
+  grid-column: span 5;
+}
+
+.stack {
+  grid-column: span 6;
+}
+
+.skills {
+  grid-column: span 6;
+}
+
+.tile {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+  height: 100%;
+  border-radius: var(--radius-xl);
+}
+
+.cardHeading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.cardIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  color: var(--color-lavender-300);
+  background: rgba(20, 15, 37, 0.45);
+  box-shadow: var(--shadow-inset);
+}
+
+.cardTitle {
+  font-size: var(--text-lg);
+}
+
+.tag {
+  margin-left: auto;
+}
+
+/* Apresentação ------------------------------------------------------------ */
+
+.avatarWrap {
+  position: relative;
+  width: max-content;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 30px;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-on-accent);
+  background: var(--gradient-orb);
+  box-shadow:
+    inset -8px -10px 20px rgba(30, 16, 70, 0.45),
+    inset 6px 6px 14px rgba(255, 255, 255, 0.35),
+    0 20px 40px -14px rgba(8, 3, 24, 0.8);
+}
+
+.paragraphs {
+  display: grid;
+  gap: var(--space-4);
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+}
+
+/* Interesses -------------------------------------------------------------- */
+
+.interestList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+}
+
+.interest {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  background: rgba(20, 15, 37, 0.38);
+  box-shadow: var(--shadow-inset);
+}
+
+.interestDot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-lavender-300);
+  box-shadow: 0 0 10px var(--color-lavender-300);
+}
+
+/* Stack -------------------------------------------------------------------- */
+
+.stackGroups {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.stackGroup {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.stackTitle {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+@media (max-width: 1024px) {
+  .intro,
+  .interests,
+  .stack,
+  .skills {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 560px) {
+  .interestList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

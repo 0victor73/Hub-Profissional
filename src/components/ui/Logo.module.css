@@ -1,0 +1,74 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  border-radius: var(--radius-md);
+  min-height: var(--touch-target);
+}
+
+.mark {
+  --mark-size: 40px;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--mark-size);
+  height: var(--mark-size);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #4c3d82, #2a2048);
+  border: 1px solid var(--color-border-strong);
+  box-shadow:
+    inset 2px 2px 4px rgba(255, 255, 255, 0.12),
+    inset -3px -3px 6px rgba(10, 4, 30, 0.4),
+    6px 8px 16px rgba(7, 3, 20, 0.55);
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.sm .mark {
+  --mark-size: 36px;
+}
+
+/* Anel + núcleo luminoso */
+.mark::before {
+  content: '';
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  border: 3px solid var(--color-lavender-300);
+  box-shadow: 0 0 12px rgba(205, 189, 253, 0.55);
+}
+
+.core {
+  width: 22%;
+  height: 22%;
+  border-radius: 50%;
+  background: var(--color-lavender-100);
+  box-shadow: 0 0 10px var(--color-lavender-300);
+}
+
+.logo:hover .mark {
+  transform: rotate(-8deg) scale(1.04);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  font-family: var(--font-display);
+}
+
+.name {
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.02em;
+}
+
+.suffix {
+  margin-top: 3px;
+  font-size: 0.68rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-lavender-300);
+}

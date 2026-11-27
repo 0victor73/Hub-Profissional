@@ -1,0 +1,213 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  list-style: none;
+}
+
+.featured {
+  grid-column: 1 / -1;
+}
+
+/* Com uma única imagem, ela ocupa toda a largura naturalmente */
+
+.figure {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-1);
+  box-shadow: var(--shadow-raised);
+  cursor: zoom-in;
+  transition:
+    transform var(--duration-slow) var(--ease-out),
+    box-shadow var(--duration-slow) var(--ease-out);
+}
+
+.thumb:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-raised-hover);
+}
+
+.thumb:focus-visible {
+  border-radius: var(--radius-lg);
+}
+
+.thumbImage {
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.thumb:hover .thumbImage {
+  transform: scale(1.04);
+}
+
+.zoom {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--color-text);
+  background: rgba(20, 15, 37, 0.7);
+  border: 1px solid var(--color-border-strong);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.thumb:hover .zoom,
+.thumb:focus-visible .zoom {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.caption {
+  padding-inline: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-subtle);
+}
+
+/* Visualizador ------------------------------------------------------------ */
+
+.dialog {
+  width: min(1200px, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  background: rgba(34, 26, 59, 0.92);
+  color: var(--color-text);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+}
+
+.dialog::backdrop {
+  background: rgba(10, 6, 22, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.dialog[open] {
+  animation: dialog-in var(--duration-base) var(--ease-out);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.viewer {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  max-height: calc(100dvh - 2rem);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.counter {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.viewerCaption {
+  font-weight: var(--weight-regular);
+  color: var(--color-text-muted);
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: var(--space-4);
+}
+
+.full {
+  max-width: 100%;
+  max-height: calc(100dvh - 10rem);
+  width: auto;
+  border-radius: var(--radius-md);
+  object-fit: contain;
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: 50%;
+  color: var(--color-text);
+  background: var(--gradient-surface);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-button);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.control:hover {
+  transform: scale(1.06);
+}
+
+.control:focus-visible {
+  border-radius: 50%;
+}
+
+.prev,
+.next {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  transform: translateY(-50%);
+}
+
+.prev:hover,
+.next:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+.prev {
+  left: var(--space-6);
+}
+
+.next {
+  right: var(--space-6);
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prev {
+    left: var(--space-2);
+  }
+
+  .next {
+    right: var(--space-2);
+  }
+}

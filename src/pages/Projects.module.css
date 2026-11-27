@@ -1,0 +1,27 @@
+.page {
+  padding-top: clamp(var(--space-8), 1rem + 4vw, var(--space-16));
+}
+
+.header {
+  position: relative;
+}
+
+.header > div:last-child {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.toolbar {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: var(--space-5);
+  border-radius: var(--radius-xl);
+}
+
+.count {
+  margin: var(--space-8) 0 var(--space-5);
+  padding-inline: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-subtle);
+}

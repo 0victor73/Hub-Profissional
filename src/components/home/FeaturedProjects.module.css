@@ -1,0 +1,10 @@
+.section {
+  position: relative;
+  padding-block: var(--space-section) 0;
+}
+
+.bottomAction {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(var(--space-8), 1.5rem + 2vw, var(--space-12));
+}

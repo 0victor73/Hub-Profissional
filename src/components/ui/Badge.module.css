@@ -1,0 +1,78 @@
+.badge {
+  --badge-color: var(--color-text-muted);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  border-radius: var(--radius-pill);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  color: var(--badge-color);
+  background: rgba(205, 189, 253, 0.08);
+  border: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.md {
+  padding: 6px 12px;
+  font-size: var(--text-xs);
+}
+
+.sm {
+  padding: 4px 9px;
+  font-size: 0.7rem;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--badge-color);
+  box-shadow: 0 0 10px var(--badge-color);
+}
+
+.accent {
+  --badge-color: var(--color-text-on-accent);
+  background: var(--color-lavender-300);
+  border-color: transparent;
+}
+
+.outline {
+  --badge-color: var(--color-lavender-200);
+  background: transparent;
+  border-color: var(--color-border-strong);
+}
+
+.success {
+  --badge-color: var(--color-mint);
+  background: rgba(159, 231, 210, 0.08);
+  border-color: rgba(159, 231, 210, 0.25);
+}
+
+.progress {
+  --badge-color: var(--color-amber);
+  background: rgba(245, 211, 143, 0.08);
+  border-color: rgba(245, 211, 143, 0.25);
+}
+
+.paused {
+  --badge-color: var(--color-rose);
+  background: rgba(240, 184, 228, 0.08);
+  border-color: rgba(240, 184, 228, 0.25);
+}
+
+.planned {
+  --badge-color: var(--color-sky);
+  background: rgba(169, 201, 255, 0.08);
+  border-color: rgba(169, 201, 255, 0.25);
+}
+
+.provisional {
+  --badge-color: var(--color-amber);
+  background: rgba(245, 211, 143, 0.06);
+  border: 1px dashed rgba(245, 211, 143, 0.45);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.02em;
+}

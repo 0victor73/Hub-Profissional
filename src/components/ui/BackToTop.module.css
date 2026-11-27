@@ -1,0 +1,23 @@
+.button {
+  position: fixed;
+  right: clamp(var(--space-4), 2vw, var(--space-8));
+  bottom: clamp(var(--space-4), 2vw, var(--space-8));
+  z-index: var(--z-floating);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  color: var(--color-text-on-accent);
+  background: var(--gradient-accent);
+  box-shadow: var(--shadow-button), 0 16px 36px -12px rgba(149, 122, 230, 0.7);
+  transition: box-shadow var(--duration-base) var(--ease-out);
+}
+
+.button:hover {
+  box-shadow: var(--shadow-glow), var(--shadow-button);
+}
+
+.button:focus-visible {
+  border-radius: 18px;
+}

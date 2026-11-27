@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Hub Profissional — Design tokens
+   Fonte única de cores, tipografia, sombras, raios, espaçamentos e tempos.
+   Componentes devem usar estas variáveis em vez de valores literais.
+
+   Breakpoints (media queries não aceitam variáveis CSS):
+     --bp-mobile:  560px
+     --bp-tablet:  768px
+     --bp-desktop: 1024px
+     --bp-wide:    1280px
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Paleta base ---------------------------------------------------- */
+  --color-bg: #1b1430;            /* fundo principal: violeta profundo */
+  --color-bg-deep: #140f25;
+  --color-bg-raised: #221a3b;
+
+  --color-surface-1: #2a2048;     /* superfícies lilás/roxo */
+  --color-surface-2: #33285a;
+  --color-surface-3: #3f326d;
+  --color-surface-4: #4c3d82;
+
+  --color-lavender-100: #f1ecff;
+  --color-lavender-200: #e2d8ff;
+  --color-lavender-300: #cdbdfd;  /* destaque principal */
+  --color-lavender-400: #b29cf5;
+  --color-lavender-500: #957ae6;
+  --color-lavender-600: #7a5fd0;
+
+  --color-rose: #f0b8e4;          /* acento secundário, usado com parcimônia */
+  --color-mint: #9fe7d2;          /* status positivo */
+  --color-amber: #f5d38f;         /* status em andamento */
+  --color-sky: #a9c9ff;           /* status planejado */
+
+  /* ---- Texto ------------------------------------------------------------ */
+  --color-text: #f7f4ff;
+  --color-text-muted: #cfc6ea;
+  --color-text-subtle: #a99fcc;
+  --color-text-on-accent: #1d1436;
+
+  /* ---- Contornos -------------------------------------------------------- */
+  --color-border: rgba(214, 200, 255, 0.14);
+  --color-border-strong: rgba(214, 200, 255, 0.3);
+  --color-border-accent: rgba(205, 189, 253, 0.55);
+
+  /* ---- Gradientes ------------------------------------------------------- */
+  --gradient-accent: linear-gradient(135deg, #e7deff 0%, #c2affb 45%, #957ae6 100%);
+  --gradient-surface: linear-gradient(150deg, rgba(76, 61, 130, 0.62) 0%, rgba(42, 32, 72, 0.5) 100%);
+  --gradient-glass: linear-gradient(150deg, rgba(110, 90, 180, 0.28) 0%, rgba(50, 38, 90, 0.18) 100%);
+  --gradient-text: linear-gradient(120deg, #ffffff 0%, #e2d8ff 40%, #b29cf5 100%);
+  --gradient-orb: radial-gradient(circle at 32% 28%, #f6f1ff 0%, #c9b6ff 22%, #8a6cdf 58%, #3d2b78 100%);
+
+  /* ---- Sombras (Soft UI) ------------------------------------------------ */
+  --shadow-raised:
+    18px 22px 44px rgba(7, 3, 20, 0.55),
+    -10px -10px 28px rgba(150, 120, 255, 0.06),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.07);
+  --shadow-raised-hover:
+    24px 32px 60px rgba(7, 3, 20, 0.62),
+    -12px -12px 34px rgba(160, 130, 255, 0.09),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.1);
+  --shadow-float:
+    0 36px 70px -24px rgba(5, 2, 16, 0.75),
+    0 14px 28px -14px rgba(5, 2, 16, 0.55);
+  --shadow-inset:
+    inset 6px 6px 14px rgba(8, 4, 22, 0.55),
+    inset -5px -5px 12px rgba(170, 140, 255, 0.07);
+  --shadow-button:
+    8px 10px 22px rgba(7, 3, 20, 0.5),
+    -4px -4px 12px rgba(170, 140, 255, 0.08),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow-glow: 0 0 0 1px rgba(205, 189, 253, 0.35), 0 10px 40px -8px rgba(178, 156, 245, 0.55);
+
+  /* ---- Vidro ------------------------------------------------------------ */
+  --glass-blur: blur(20px) saturate(140%);
+
+  /* ---- Tipografia ------------------------------------------------------- */
+  --font-display: 'Sora Variable', 'Sora', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: clamp(1.2rem, 1.1rem + 0.4vw, 1.375rem);
+  --text-xl: clamp(1.45rem, 1.25rem + 0.8vw, 1.85rem);
+  --text-2xl: clamp(1.85rem, 1.5rem + 1.5vw, 2.6rem);
+  --text-3xl: clamp(2.3rem, 1.7rem + 2.6vw, 3.6rem);
+  --text-display: clamp(2.8rem, 1.8rem + 4.6vw, 5.4rem);
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-normal: 1.6;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --tracking-tight: -0.03em;
+  --tracking-wide: 0.14em;
+
+  /* ---- Espaçamento (base 4px) ------------------------------------------ */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-section: clamp(4rem, 2.5rem + 6vw, 8rem);
+
+  /* ---- Raios ------------------------------------------------------------ */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-2xl: 44px;
+  --radius-pill: 999px;
+
+  /* ---- Layout ----------------------------------------------------------- */
+  --container-max: 1220px;
+  --container-pad: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --header-height: 76px;
+  --sidebar-width: 320px;
+  --touch-target: 44px;
+
+  /* ---- Camadas ---------------------------------------------------------- */
+  --z-decor: 0;
+  --z-content: 1;
+  --z-header: 40;
+  --z-overlay: 50;
+  --z-sidebar: 60;
+  --z-floating: 70;
+  --z-modal: 100;
+
+  /* ---- Movimento -------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 520ms;
+
+  /* ---- Foco ------------------------------------------------------------- */
+  --focus-ring: 0 0 0 3px var(--color-bg), 0 0 0 5px var(--color-lavender-300);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 66px;
+    --sidebar-width: min(86vw, 340px);
+  }
+}

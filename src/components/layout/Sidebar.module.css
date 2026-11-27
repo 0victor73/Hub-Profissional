@@ -1,0 +1,98 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  z-index: var(--z-sidebar);
+  display: flex;
+  flex-direction: column;
+  width: min(86vw, 300px);
+  padding: var(--space-6) var(--space-4) var(--space-8);
+  background: rgba(24, 18, 43, 0.96);
+  border-left: 1px solid var(--color-border);
+  box-shadow: -24px 0 60px -30px rgba(5, 2, 16, 0.9);
+
+  /* Oculto fora da tela, à direita, até o menu ser aberto */
+  transform: translateX(104%);
+  visibility: hidden;
+  transition:
+    transform var(--duration-slow) var(--ease-out),
+    visibility 0s linear var(--duration-slow);
+}
+
+.open {
+  transform: translateX(0);
+  visibility: visible;
+  transition:
+    transform var(--duration-slow) var(--ease-out),
+    visibility 0s;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 var(--space-8) var(--space-4);
+}
+
+.title {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.close:hover {
+  color: var(--color-text);
+  background: rgba(205, 189, 253, 0.08);
+  transform: rotate(90deg);
+}
+
+.close:focus-visible {
+  border-radius: 50%;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.list {
+  display: grid;
+  list-style: none;
+}
+
+.projects {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+}
+
+.groupTitle {
+  padding: 0 var(--space-4) var(--space-1);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-lavender-300);
+  opacity: 0.8;
+}

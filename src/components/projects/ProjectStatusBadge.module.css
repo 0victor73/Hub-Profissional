@@ -1,0 +1,26 @@
+.dot {
+  --dot-color: var(--color-text-subtle);
+
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot-color);
+  box-shadow: 0 0 0 3px rgba(20, 15, 37, 0.6), 0 0 10px var(--dot-color);
+}
+
+.dot[data-tone='success'] {
+  --dot-color: var(--color-mint);
+}
+
+.dot[data-tone='progress'] {
+  --dot-color: var(--color-amber);
+}
+
+.dot[data-tone='paused'] {
+  --dot-color: var(--color-rose);
+}
+
+.dot[data-tone='planned'] {
+  --dot-color: var(--color-sky);
+}
