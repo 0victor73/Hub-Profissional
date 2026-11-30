@@ -1,0 +1,496 @@
+/* Prévias de sites. Base: 1em = 2% da largura do quadro (o site tem 50em de largura). */
+
+.site {
+  --bg: #fff;
+  --ink: #111;
+  --muted: rgba(0, 0, 0, 0.35);
+  --accent: #111;
+
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  font-size: 2cqw;
+  font-family: var(--font-body);
+  line-height: 1.15;
+  color: var(--ink);
+  background: var(--bg);
+  user-select: none;
+}
+
+.site i {
+  display: block;
+}
+
+/* Estrutura compartilhada ------------------------------------------------------ */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.6em;
+  height: 3.4em;
+  padding: 0 2.4em;
+}
+
+.brand {
+  font-size: 0.95em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.links {
+  display: flex;
+  gap: 1em;
+  margin-left: auto;
+}
+
+.links i {
+  width: 2.8em;
+  height: 0.35em;
+  border-radius: 1em;
+  background: var(--muted);
+}
+
+.navCta {
+  width: 5em;
+  height: 1.7em;
+  border-radius: 1em;
+  background: var(--accent);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 2em;
+  padding: 1.2em 2.4em;
+}
+
+.heroText {
+  display: grid;
+  justify-items: start;
+  gap: 0.9em;
+}
+
+.kicker {
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.title {
+  font-size: 2.3em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.lines {
+  display: grid;
+  gap: 0.45em;
+  width: 85%;
+}
+
+.lines i {
+  height: 0.38em;
+  border-radius: 1em;
+  background: var(--muted);
+}
+
+.lines i:last-child {
+  width: 65%;
+}
+
+.button {
+  margin-top: 0.4em;
+  padding: 0.65em 1.3em;
+  border-radius: 2em;
+  font-size: 0.75em;
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--accent);
+  white-space: nowrap;
+}
+
+.art {
+  position: relative;
+  height: 12em;
+  border-radius: 1em;
+  overflow: hidden;
+}
+
+.art i {
+  position: absolute;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1em;
+  padding: 0 2.4em;
+  transform: translateY(1.2em);
+}
+
+.cards span {
+  height: 5.6em;
+  border-radius: 0.8em;
+}
+
+/* 1. Minimalista ------------------------------------------------------------------- */
+
+.minimalista {
+  --bg: #f7f6f2;
+  --ink: #161616;
+  --muted: rgba(22, 22, 22, 0.14);
+  --accent: #161616;
+}
+
+.minimalista .brand {
+  font-size: 0.72em;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.minimalista .navCta {
+  display: none;
+}
+
+.minimalista .kicker {
+  font-weight: 500;
+  color: rgba(22, 22, 22, 0.55);
+}
+
+.minimalista .title {
+  font-weight: 300;
+  font-size: 2.5em;
+}
+
+.minimalista .button {
+  padding: 0 0 0.25em;
+  border-radius: 0;
+  color: var(--ink);
+  background: none;
+  border-bottom: 0.1em solid var(--ink);
+}
+
+.minimalista .art {
+  border-radius: 0;
+  background: #e8e5dd;
+}
+
+.minimalista .art i:first-child {
+  inset: 18% 22% 0;
+  background: #d8d3c7;
+}
+
+.minimalista .art i:last-child {
+  left: 10%;
+  right: 10%;
+  bottom: 12%;
+  height: 0.1em;
+  background: var(--ink);
+}
+
+.minimalista .cards span {
+  border-radius: 0;
+  border: 0.08em solid rgba(22, 22, 22, 0.15);
+}
+
+/* 2. Corporativo -------------------------------------------------------------------- */
+
+.corporativo {
+  --bg: #f3f6fb;
+  --ink: #0f2a4a;
+  --muted: rgba(15, 42, 74, 0.16);
+  --accent: #2563eb;
+}
+
+.corporativo .nav {
+  color: #fff;
+  background: #0f2a4a;
+}
+
+.corporativo .links i {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.corporativo .navCta {
+  border-radius: 0.3em;
+}
+
+.corporativo .title {
+  font-size: 2.1em;
+}
+
+.corporativo .button {
+  border-radius: 0.35em;
+  color: #fff;
+}
+
+.corporativo .art {
+  border-radius: 0.6em;
+  background: linear-gradient(140deg, #0f2a4a 0%, #1e4f8f 100%);
+}
+
+.corporativo .art i:first-child {
+  inset: 12% 12% auto auto;
+  width: 45%;
+  height: 45%;
+  border-radius: 0.4em;
+  background: rgba(255, 255, 255, 0.12);
+  border: 0.08em solid rgba(255, 255, 255, 0.25);
+}
+
+.corporativo .art i:last-child {
+  left: 12%;
+  bottom: 14%;
+  width: 55%;
+  height: 0.5em;
+  border-radius: 1em;
+  background: #60a5fa;
+  box-shadow: 0 1em 0 rgba(255, 255, 255, 0.3), 0 2em 0 rgba(255, 255, 255, 0.18);
+}
+
+.corporativo .cards span {
+  border-radius: 0.5em;
+  background: #fff;
+  box-shadow: 0 0.4em 1em rgba(15, 42, 74, 0.12);
+  border-top: 0.25em solid var(--accent);
+}
+
+/* 3. Criativo (neobrutalismo) -------------------------------------------------------- */
+
+.criativo {
+  --bg: #ffe14d;
+  --ink: #141414;
+  --muted: rgba(20, 20, 20, 0.25);
+  --accent: #141414;
+}
+
+.criativo .brand {
+  font-weight: 900;
+  font-style: italic;
+}
+
+.criativo .navCta {
+  background: #ff5ca8;
+  border: 0.12em solid #141414;
+}
+
+.criativo .kicker {
+  padding: 0.3em 0.6em;
+  color: #fff;
+  background: #3d5afe;
+  transform: rotate(-3deg);
+}
+
+.criativo .title {
+  font-family: var(--font-display);
+  font-size: 2.6em;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.95;
+}
+
+.criativo .button {
+  color: #ffe14d;
+  border-radius: 0.4em;
+  box-shadow: 0.3em 0.3em 0 #ff5ca8;
+}
+
+.criativo .art {
+  overflow: visible;
+}
+
+.criativo .art i:first-child {
+  top: 4%;
+  right: 4%;
+  width: 8.5em;
+  height: 8.5em;
+  border-radius: 50%;
+  background: #ff5ca8;
+  border: 0.15em solid #141414;
+}
+
+.criativo .art i:last-child {
+  left: 6%;
+  bottom: 4%;
+  width: 6em;
+  height: 6em;
+  background: #3d5afe;
+  border: 0.15em solid #141414;
+  transform: rotate(12deg);
+  box-shadow: 0.4em 0.4em 0 #141414;
+}
+
+.criativo .cards span {
+  border: 0.15em solid #141414;
+  border-radius: 0.4em;
+  box-shadow: 0.3em 0.3em 0 #141414;
+}
+
+.criativo .cards span:nth-child(1) {
+  background: #ff5ca8;
+}
+
+.criativo .cards span:nth-child(2) {
+  background: #3d5afe;
+}
+
+.criativo .cards span:nth-child(3) {
+  background: #00c2a8;
+}
+
+/* 4. Tecnológico ---------------------------------------------------------------------- */
+
+.tecnologico {
+  --bg: #06060e;
+  --ink: #e6f1ff;
+  --muted: rgba(120, 220, 255, 0.22);
+  --accent: #38e8ff;
+
+  background-image:
+    linear-gradient(rgba(56, 232, 255, 0.07) 0.06em, transparent 0.06em),
+    linear-gradient(90deg, rgba(56, 232, 255, 0.07) 0.06em, transparent 0.06em),
+    radial-gradient(circle at 80% 30%, rgba(160, 90, 255, 0.35), transparent 45%);
+  background-size: 2.4em 2.4em, 2.4em 2.4em, 100% 100%;
+}
+
+.tecnologico .brand {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.tecnologico .navCta {
+  background: transparent;
+  border: 0.1em solid var(--accent);
+  box-shadow: 0 0 0.8em rgba(56, 232, 255, 0.5);
+}
+
+.tecnologico .kicker {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.tecnologico .title {
+  font-family: var(--font-display);
+  background: linear-gradient(90deg, #38e8ff, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tecnologico .button {
+  color: var(--accent);
+  background: transparent;
+  border: 0.1em solid var(--accent);
+  box-shadow: 0 0 1em rgba(56, 232, 255, 0.45), inset 0 0 0.6em rgba(56, 232, 255, 0.25);
+}
+
+.tecnologico .art {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  height: auto;
+  width: 11em;
+  justify-self: center;
+  overflow: visible;
+}
+
+.tecnologico .art i:first-child {
+  inset: 0;
+  border-radius: 50%;
+  border: 0.15em solid #38e8ff;
+  box-shadow: 0 0 1.4em rgba(56, 232, 255, 0.7), inset 0 0 1.4em rgba(56, 232, 255, 0.4);
+}
+
+.tecnologico .art i:last-child {
+  inset: 26%;
+  border-radius: 50%;
+  border: 0.12em dashed #a78bfa;
+  box-shadow: 0 0 1em rgba(167, 139, 250, 0.6);
+}
+
+.tecnologico .cards span {
+  background: rgba(56, 232, 255, 0.05);
+  border: 0.08em solid rgba(56, 232, 255, 0.4);
+  box-shadow: inset 0 0 1em rgba(56, 232, 255, 0.12);
+}
+
+/* 5. Elegante ---------------------------------------------------------------------------- */
+
+.elegante {
+  --bg: #15110e;
+  --ink: #f1e8da;
+  --muted: rgba(241, 232, 218, 0.18);
+  --accent: #c9a35b;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.elegante .brand {
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.06em;
+}
+
+.elegante .navCta {
+  background: transparent;
+  border: 0.08em solid var(--accent);
+}
+
+.elegante .kicker {
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+}
+
+.elegante .title {
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+.elegante .button {
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: transparent;
+  border: 0.08em solid var(--accent);
+  border-radius: 0;
+}
+
+.elegante .art {
+  width: 9em;
+  height: 12.5em;
+  justify-self: center;
+  border-radius: 10em 10em 0.4em 0.4em;
+  background: linear-gradient(170deg, #3a2c22 0%, #1d1713 100%);
+  border: 0.08em solid var(--accent);
+}
+
+.elegante .art i:first-child {
+  inset: 0.6em 0.6em 0.6em;
+  border-radius: 10em 10em 0.2em 0.2em;
+  border: 0.06em solid rgba(201, 163, 91, 0.5);
+}
+
+.elegante .art i:last-child {
+  left: 50%;
+  top: 38%;
+  width: 3em;
+  height: 3em;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 35% 30%, #f3d89b, #c9a35b 55%, #7a5c27);
+}
+
+.elegante .cards span {
+  border-radius: 0;
+  border: 0.06em solid rgba(201, 163, 91, 0.55);
+}

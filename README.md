@@ -18,6 +18,10 @@ Trabalho com **programação web e mobile, design, edição de vídeo, edição 
 
 Uma vitrine pensada para ser explorada: o conteúdo vai aparecendo conforme a página rola, cada projeto tem sua própria página com galeria, recursos e tecnologias, e ao final são sugeridos outros trabalhos.
 
+A página **Web sites** explica por que ter um site para a promoção pessoal, mostra 5 estilos de design (Minimalista, Corporativo, Criativo, Tecnológico e Elegante) e para quem cada um é indicado, com contato direto pelo WhatsApp.
+
+O **Mapa do site** mostra todas as páginas num diagrama radial em estilo neon: a página inicial é a origem e seções, categorias e projetos ficam em anéis ao redor, ligados por trilhas de luz.
+
 Feito com React, TypeScript e Vite, com identidade visual própria em Soft UI e Glassmorphism, e publicado no GitHub Pages.
 
 ## Contato

@@ -29,5 +29,7 @@ export interface Profile {
     /** Endereço completo do perfil (https://www.instagram.com/usuario/). */
     instagram: string;
     email: string;
+    /** Número do WhatsApp com DDI e DDD, só dígitos (ex.: 5598999999999). */
+    whatsapp: string;
   };
 }

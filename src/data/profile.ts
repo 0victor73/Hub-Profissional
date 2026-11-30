@@ -61,5 +61,6 @@ export const profile: Profile = {
     linkedin: 'https://www.linkedin.com/in/victor-gabriel-2404b4287/',
     instagram: 'https://www.instagram.com/https.victor073/',
     email: 'victorgabrielferreirapinto@gmail.com',
+    whatsapp: '5598992425254',
   },
 };

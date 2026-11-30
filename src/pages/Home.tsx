@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { AboutSection } from '../components/home/AboutSection';
 import { FeaturedProjects } from '../components/home/FeaturedProjects';
 import { HeroSection } from '../components/home/HeroSection';
+import { WebsitesTeaser } from '../components/home/WebsitesTeaser';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { scrollToSection, type SectionState } from '../utils/scroll';
 
@@ -24,6 +25,7 @@ export function Home() {
       <HeroSection />
       <FeaturedProjects />
       <AboutSection />
+      <WebsitesTeaser />
     </>
   );
 }

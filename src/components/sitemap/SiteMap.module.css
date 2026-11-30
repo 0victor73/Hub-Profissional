@@ -1,0 +1,435 @@
+/* Mapa do site — estética de grade neon (anéis, raios e trilhas de luz). */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: clamp(var(--space-6), 1rem + 2vw, var(--space-10));
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--color-border);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(122, 95, 208, 0.18), transparent 60%),
+    rgba(14, 10, 28, 0.72);
+  box-shadow: var(--shadow-inset), var(--shadow-float);
+  overflow: hidden;
+}
+
+/* Linhas de varredura discretas, como uma tela */
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(214, 200, 255, 0.025) 0 1px, transparent 1px 4px);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Grade polar ---------------------------------------------------------------- */
+
+.spoke,
+.spokeMajor,
+.ring,
+.ringMain,
+.tick,
+.dashRing {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.spoke {
+  stroke: rgba(205, 189, 253, 0.06);
+  stroke-width: 1;
+}
+
+.spokeMajor {
+  stroke: rgba(169, 201, 255, 0.16);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+}
+
+.ring {
+  stroke: rgba(205, 189, 253, 0.08);
+  stroke-width: 1;
+  stroke-dasharray: 1 7;
+}
+
+.ringMain {
+  stroke: rgba(205, 189, 253, 0.2);
+  stroke-width: 1;
+}
+
+.tick {
+  stroke: rgba(169, 201, 255, 0.45);
+  stroke-width: 1.5;
+}
+
+.dashRing {
+  stroke: rgba(205, 189, 253, 0.35);
+  stroke-width: 1.5;
+  stroke-dasharray: 18 10 4 10;
+}
+
+.spin,
+.spinReverse {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: spin-slow 140s linear infinite;
+}
+
+.spinReverse {
+  animation-duration: 60s;
+  animation-direction: reverse;
+}
+
+/* Conexões ------------------------------------------------------------------ */
+
+.edgeLine,
+.pulse {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.edgeLine {
+  stroke: rgba(205, 189, 253, 0.5);
+  stroke-width: 1.6;
+  filter: url(#map-glow);
+  transition:
+    stroke var(--duration-base) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out);
+}
+
+/* Pulso de luz que percorre a linha da origem para fora */
+.pulse {
+  stroke: var(--color-sky);
+  stroke-width: 3;
+  stroke-dasharray: 5 95;
+  stroke-dashoffset: 100;
+  filter: url(#map-glow);
+  opacity: 0;
+  animation: map-pulse 4.5s linear infinite;
+}
+
+@keyframes map-pulse {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+/* Com um ponto em foco, só o caminho até ele fica aceso */
+.focusing .edge:not(.edgeLit) .edgeLine {
+  opacity: 0.25;
+}
+
+.focusing .edge:not(.edgeLit) .pulse {
+  visibility: hidden;
+}
+
+.edgeLit .edgeLine {
+  stroke: var(--color-lavender-100);
+  stroke-width: 2.4;
+}
+
+/* Pontos ---------------------------------------------------------------------- */
+
+.node {
+  --node-color: var(--color-lavender-300);
+
+  cursor: pointer;
+  outline: none;
+}
+
+.node:focus-visible {
+  box-shadow: none;
+}
+
+.section {
+  --node-color: var(--color-lavender-200);
+}
+
+.category {
+  --node-color: var(--color-sky);
+}
+
+.project {
+  --node-color: var(--color-lavender-300);
+}
+
+.hit {
+  fill: transparent;
+}
+
+.halo {
+  fill: none;
+  stroke: var(--node-color);
+  stroke-width: 1;
+  opacity: 0.35;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    stroke-width var(--duration-base) var(--ease-out);
+}
+
+.core {
+  fill: var(--color-bg-deep);
+  stroke: var(--node-color);
+  stroke-width: 2.5;
+  filter: url(#map-glow);
+  transition: fill var(--duration-base) var(--ease-out);
+}
+
+.homeRing {
+  fill: none;
+  stroke: var(--color-lavender-300);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+  opacity: 0.7;
+}
+
+.homeCore {
+  fill: var(--color-bg-deep);
+  stroke: var(--color-lavender-100);
+  stroke-width: 3;
+  filter: url(#map-glow);
+}
+
+.homeDot {
+  fill: var(--color-lavender-100);
+  filter: url(#map-glow);
+  animation: pulse-soft 2.6s var(--ease-in-out) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.label {
+  fill: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  paint-order: stroke;
+  stroke: rgba(14, 10, 28, 0.9);
+  stroke-width: 6;
+  stroke-linejoin: round;
+  transition: fill var(--duration-base) var(--ease-out);
+}
+
+.label0 {
+  font-size: 20px;
+  fill: var(--color-lavender-100);
+}
+
+.label1 {
+  font-size: 16px;
+}
+
+.label2 {
+  font-size: 15px;
+  fill: var(--color-sky);
+}
+
+.label3 {
+  font-size: 14px;
+}
+
+/* Hover/foco e caminho aceso */
+.node:hover .core,
+.node:focus-visible .core,
+.nodeLit .core {
+  fill: var(--node-color);
+}
+
+.node:hover .halo,
+.node:focus-visible .halo,
+.nodeLit .halo {
+  opacity: 1;
+  stroke-width: 2;
+}
+
+.node:hover .label,
+.node:focus-visible .label,
+.nodeLit .label {
+  fill: var(--color-text);
+}
+
+.node:focus-visible .halo {
+  stroke: var(--color-lavender-100);
+  stroke-width: 3;
+}
+
+/* Painel de detalhes ------------------------------------------------------------ */
+
+.panel {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-6));
+  display: grid;
+  gap: var(--space-3);
+  border-radius: var(--radius-xl);
+}
+
+.panelKind {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-sky);
+}
+
+.panelDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-sky);
+  box-shadow: 0 0 10px var(--color-sky);
+  animation: pulse-soft 2.4s var(--ease-in-out) infinite;
+}
+
+.panelTitle {
+  font-size: var(--text-xl);
+}
+
+.panelText {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.panelPath {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: rgba(14, 10, 28, 0.6);
+  box-shadow: var(--shadow-inset);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-lavender-200);
+  overflow-wrap: anywhere;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+}
+
+.stats div {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: rgba(20, 15, 37, 0.42);
+  box-shadow: var(--shadow-inset);
+  text-align: center;
+}
+
+.stats dt {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.stats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--color-lavender-200);
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel {
+    position: static;
+  }
+}
+
+/* Lista textual: aparece só no celular, onde os rótulos do mapa ficariam pequenos demais */
+.list {
+  display: none;
+}
+
+/* No celular o mapa vira um desenho geral: só os rótulos centrais ficam visíveis */
+@media (max-width: 640px) {
+  .label2,
+  .label3 {
+    display: none;
+  }
+
+  .label1 {
+    font-size: 34px;
+  }
+
+  .label0 {
+    font-size: 40px;
+  }
+
+  .list {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .listGroup {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .listTitle {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-sky);
+  }
+
+  .listItems {
+    display: grid;
+    list-style: none;
+  }
+
+  .listLink {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--touch-target);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+  }
+
+  .listLink::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--color-lavender-300);
+    box-shadow: 0 0 8px var(--color-lavender-300);
+  }
+}

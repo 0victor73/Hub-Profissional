@@ -66,6 +66,12 @@ export function Sidebar() {
             <li>
               <NavigationItem to="/projetos" label="Projetos" size="lg" />
             </li>
+            <li>
+              <NavigationItem to="/sites" label="Web sites" size="lg" />
+            </li>
+            <li>
+              <NavigationItem to="/mapa" label="Mapa do site" size="lg" />
+            </li>
           </ul>
         </nav>
 

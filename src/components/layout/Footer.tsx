@@ -28,7 +28,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className={styles.footer}>
+    <footer id="contato" className={styles.footer}>
       <PageContainer size="wide">
         <div className={styles.panel}>
           <div className={styles.brand}>
