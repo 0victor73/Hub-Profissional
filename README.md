@@ -26,6 +26,7 @@ Feito com React, TypeScript e Vite, com identidade visual própria em Soft UI e 
 
 ## Contato
 
+- WhatsApp: [(98) 99242-5254](https://wa.me/5598992425254)
 - GitHub: [0victor73](https://github.com/0victor73)
 - LinkedIn: [Victor Gabriel](https://www.linkedin.com/in/victor-gabriel-2404b4287/)
 - Instagram: [@https.victor073](https://www.instagram.com/https.victor073/)

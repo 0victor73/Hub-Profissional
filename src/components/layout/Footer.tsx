@@ -1,7 +1,8 @@
 import { Mail } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { profile } from '../../data/profile';
-import { GithubIcon, InstagramIcon, LinkedinIcon } from '../../assets/icons/BrandIcons';
+import { GithubIcon, InstagramIcon, LinkedinIcon, WhatsappIcon } from '../../assets/icons/BrandIcons';
+import { buildWhatsAppLink } from '../../utils/whatsapp';
 import { Logo } from '../ui/Logo';
 import { PageContainer } from './PageContainer';
 import styles from './Footer.module.css';
@@ -14,8 +15,16 @@ interface ContactLink {
 }
 
 function getContactLinks(): ContactLink[] {
-  const { github, linkedin, instagram, email } = profile.links;
+  const { github, linkedin, instagram, email, whatsapp } = profile.links;
   const links: ContactLink[] = [];
+  if (whatsapp) {
+    links.push({
+      label: 'WhatsApp',
+      href: buildWhatsAppLink(whatsapp, 'Olá, Victor! Vi seu portfólio e gostaria de conversar.'),
+      icon: <WhatsappIcon />,
+      external: true,
+    });
+  }
   if (github) links.push({ label: 'GitHub', href: github, icon: <GithubIcon />, external: true });
   if (linkedin) links.push({ label: 'LinkedIn', href: linkedin, icon: <LinkedinIcon />, external: true });
   if (instagram) links.push({ label: 'Instagram', href: instagram, icon: <InstagramIcon />, external: true });
