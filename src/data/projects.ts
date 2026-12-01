@@ -175,7 +175,7 @@ export const projects: Project<CategoryId>[] = [
     name: 'Automação de Extração de Dados',
     shortDescription: 'Fluxos automatizados para baixar e processar relatórios JSON, eliminando tarefas manuais repetitivas.',
     description:
-      'Fluxos automatizados para baixar e processar relatórios JSON, eliminando tarefas manuais repetitivas.',
+      'Trabalho com automação usando o n8n, criando fluxos que conectam ferramentas e executam tarefas sem intervenção manual.\n\nUm exemplo são fluxos que baixam e processam relatórios JSON, eliminando tarefas manuais repetitivas.\n\nNão tenho projetos de automação que possam ser divulgados publicamente, por isso a imagem desta página é apenas ilustrativa.',
     category: 'automacao',
     featured: false,
     coverImage: 'projects/automacao-extracao-dados/cover.webp',
